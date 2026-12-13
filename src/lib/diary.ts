@@ -4,9 +4,9 @@ export interface Person { id: string; name: string; color: string; archived: boo
 export interface Entry { id: string; personId: string; kind: EntryKind; at: string; note: string; bristol: number | null; discomfort: boolean }
 export interface Diary { version: 1; people: Person[]; entries: Entry[] }
 export const kinds: { value: EntryKind; label: string; short: string }[] = [
-  { value: 'urine', label: 'Мочеиспускание', short: 'По-маленькому' },
-  { value: 'stool', label: 'Стул', short: 'По-большому' },
-  { value: 'both', label: 'Оба', short: 'Оба' },
+  { value: 'urine', label: 'urine', short: 'urineShort' },
+  { value: 'stool', label: 'stool', short: 'stoolShort' },
+  { value: 'both', label: 'both', short: 'both' },
 ]
 export const colors = ['#7870d7', '#5097b4', '#c58469', '#67947b', '#bd75a0']
 export function dateKey(date: Date): string {

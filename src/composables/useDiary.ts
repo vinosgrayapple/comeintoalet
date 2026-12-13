@@ -13,15 +13,15 @@ export function useDiary() {
       if (!validDiary(parsed)) throw new Error('invalid')
       state.value = parsed
     }
-  } catch { blocked = true; error.value = 'Не удалось прочитать дневник. Существующие данные сохранены без изменений. Проверьте доступ к хранилищу браузера.' }
+  } catch { blocked = true; error.value = 'readError' }
   function commit(next: Diary): boolean {
     if (blocked) return false
     try {
-      if (localStorage.getItem(key) !== snapshot) { error.value = 'Дневник изменён в другой вкладке. Обновите страницу перед сохранением.'; return false }
+      if (localStorage.getItem(key) !== snapshot) { error.value = 'conflictError'; return false }
       const serialized = JSON.stringify(next)
       localStorage.setItem(key, serialized)
       snapshot = serialized; state.value = next; error.value = ''; return true
-    } catch { error.value = 'Не удалось сохранить. Проверьте свободное место и разрешение на хранение данных, затем повторите.'; return false }
+    } catch { error.value = 'writeError'; return false }
   }
   function saveEntry(entry: Entry) {
     const next = { ...state.value, entries: [...state.value.entries.filter(e=>e.id !== entry.id), entry] }

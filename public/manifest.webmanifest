@@ -1,7 +1,7 @@
 {
-  "id": "./", "name": "Ритм — семейный дневник", "short_name": "Ритм",
-  "description": "Личный и семейный дневник посещений туалета",
-  "lang": "ru", "start_url": "./", "scope": "./",
+  "id": "./", "name": "Ритм — сімейний щоденник", "short_name": "Ритм",
+  "description": "Особистий і сімейний щоденник відвідувань туалету",
+  "lang": "uk", "start_url": "./", "scope": "./",
   "display": "standalone", "display_override": ["fullscreen", "standalone"],
   "background_color": "#09090b", "theme_color": "#09090b",
   "icons": [
