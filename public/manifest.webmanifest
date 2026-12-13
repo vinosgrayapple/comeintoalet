@@ -3,7 +3,7 @@
   "description": "Личный и семейный дневник посещений туалета",
   "lang": "ru", "start_url": "./", "scope": "./",
   "display": "standalone", "display_override": ["fullscreen", "standalone"],
-  "background_color": "#f5f6fa", "theme_color": "#7870d7",
+  "background_color": "#09090b", "theme_color": "#09090b",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
