@@ -11,7 +11,7 @@
   "addPerson": "Add person",
   "privacyTitle": "Personal stays personal",
   "privacyNote": "Your diary stays on this device. Only with you.",
-  "version": "Rhythm · version 1.0",
+  "version": "Rhythm · version {version}",
   "myDiary": "My diary",
   "offlineStatus": "Offline · stored on device",
   "storageStatus": "Stored on device",
@@ -114,5 +114,11 @@
   "bristol5": "Soft pieces",
   "bristol6": "Fluffy, mushy pieces",
   "bristol7": "Watery",
-  "nameRequired": "Enter the person’s name."
+  "nameRequired": "Enter the person’s name.",
+  "checkUpdates": "Check for updates",
+  "checkingUpdates": "Checking…",
+  "updateReady": "A new version is ready. Choose “Update app”.",
+  "updateCurrent": "You have the latest version.",
+  "updateOffline": "Connect to the internet to check for updates.",
+  "updateFailed": "Could not check for updates. Please try again."
 }
