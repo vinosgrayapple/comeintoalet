@@ -9,7 +9,7 @@ try {
    const image = new Image(); image.src = `data:image/svg+xml;base64,${btoa(svg)}`; await image.decode()
    const canvas = document.createElement('canvas'); canvas.width = canvas.height = size
    const context = canvas.getContext('2d')
-   if(maskable) {context.fillStyle='#34d399'; context.fillRect(0,0,size,size)}
+   if(maskable) {context.fillStyle='#102820'; context.fillRect(0,0,size,size)}
    const inset = maskable ? size/8 : 0
    context.drawImage(image,inset,inset,size-2*inset,size-2*inset)
    return canvas.toDataURL('image/png').split(',')[1]
