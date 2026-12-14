@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validId(id) { return id.matches('^[a-zA-Z0-9_-]{1,128}$'); }
+    match /users/{uid}/people/{id} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && validId(id)
+        && request.resource.data.keys().hasOnly(['id', 'name', 'color', 'archived'])
+        && request.resource.data.id == id
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.color in ['#7870d7', '#5097b4', '#c58469', '#67947b', '#bd75a0']
+        && request.resource.data.archived is bool;
+    }
+    match /users/{uid}/entries/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validId(id)
+        && request.resource.data.keys().hasOnly(['id', 'personId', 'kind', 'at', 'note', 'bristol', 'discomfort'])
+        && request.resource.data.id == id
+        && request.resource.data.personId is string && validId(request.resource.data.personId)
+        && request.resource.data.kind in ['urine', 'stool', 'both']
+        && request.resource.data.at is string && request.resource.data.at.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z$')
+        && request.resource.data.note is string && request.resource.data.note.size() <= 1000
+        && (request.resource.data.bristol == null || (request.resource.data.bristol is int && request.resource.data.bristol >= 1 && request.resource.data.bristol <= 7))
+        && request.resource.data.discomfort is bool;
+    }
+  }
+}

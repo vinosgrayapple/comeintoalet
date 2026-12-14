@@ -1,0 +1,28 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8080
+    },
+    "auth": {
+      "port": 9099
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Rhythm",
+        "supportEmail": "topquiality.aw@gmail.com",
+        "authorizedRedirectUris": [
+          "https://rhythm-diary-aw-2026.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  }
+}

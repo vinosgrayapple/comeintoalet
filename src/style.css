@@ -25,7 +25,12 @@ html:has(dialog[open]) { overflow:hidden; }
 .error-message { display:block; font-size:12px; }
 .notice { border:1px solid #245443; gap:12px; }
 .toast { border:1px solid #245443; background:#102820; color:#d1fae5; border-radius:12px; box-shadow:0 8px 30px #00000066; max-width:calc(100vw - 32px); white-space:normal; }
-.topbar-actions { display:flex; align-items:center; gap:20px; }
+.topbar-actions { display:flex; align-items:center; gap:12px; }
+.account-trigger { display:grid; place-items:center; width:40px; height:40px; border:1px solid #27272a; border-radius:9px; background:#18181b; color:#a1a1aa; flex-shrink:0; }
+.account-trigger.is-guest { display:flex; gap:7px; justify-content:center; width:auto; padding:0 11px; color:#6ee7b7; font-size:11px; }
+.account-trigger:hover { background:#102820; color:#34d399; border-color:#245443; }
+.account-trigger-avatar { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#164e3c; color:#6ee7b7; font-weight:600; font-size:12px; }
+.account-import-notice { margin-bottom:22px; }
 
 .entry-datetime { border:1px solid #27272a; border-radius:12px; overflow:hidden; background:#101012; }
 .entry-date-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid #27272a; }
