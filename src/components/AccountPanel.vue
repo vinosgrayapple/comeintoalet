@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useAccount } from '../composables/useAccount'
 import AppModal from './AppModal.vue'
 import AppIcon from './AppIcon.vue'
+import AccountAvatar from './AccountAvatar.vue'
 const props = defineProps<{ syncStatus: string; pendingCount: number; canImport: boolean; guestEntries: number }>()
 const emit = defineEmits<{ close: []; importGuest: []; retry: [] }>()
 const { t, locale } = useI18n()
@@ -14,7 +15,7 @@ const googleLogo = `${import.meta.env.BASE_URL}google-g.png`
   <AppModal :title="t('accountTitle')" @close="emit('close')">
     <div class="form-body account-body">
       <template v-if="user">
-        <div class="account-identity"><span class="account-avatar">{{ (user.displayName || user.email || '?').slice(0,1).toUpperCase() }}</span><div><h3>{{ user.displayName || t('accountTitle') }}</h3><p>{{ user.email }}</p></div></div>
+        <div class="account-identity"><AccountAvatar class="account-avatar" :user="user" /><div><h3>{{ user.displayName || t('accountTitle') }}</h3><p>{{ user.email }}</p></div></div>
         <div class="account-sync" :class="{ 'sync-error': syncStatus === 'error' }"><AppIcon :name="syncStatus === 'synced' ? 'check' : 'cloud'" /><div><strong>{{ t('sync_' + syncStatus) }}</strong><p v-if="pendingCount">{{ t('accountPending',{count:pendingCount}) }}</p></div><button v-if="syncStatus === 'error' || syncStatus === 'pending'" type="button" class="text-button" @click="emit('retry')">{{ t('accountRetry') }}</button></div>
         <section v-if="canImport" class="account-import"><h3>{{ t('accountImportTitle') }}</h3><p>{{ t('accountImportDescription',{count:guestEntries}) }}</p><button type="button" class="primary-button" :disabled="syncStatus === 'syncing'" @click="emit('importGuest')"><AppIcon name="cloud" :size="18" />{{ t('accountImport') }}</button></section>
         <p class="muted small">{{ t('accountPrivacy') }}</p>
