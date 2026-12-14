@@ -28,3 +28,15 @@ PWA v1.1.0: онлайн-навігація отримує поточну вер
 Firebase: `rhythm-diary-aw-2026`, Firestore Standard `europe-west3`, без підключеного білінгу. Налаштування Web SDK у `src/firebase-config.json` є публічними; доступ захищено `firestore.rules`. Не додавайте до frontend service-account keys або OAuth client secrets.
 
 Деплой правил окремо: `firebase deploy --only firestore:rules --project rhythm-diary-aw-2026 --account topquiality.aw@gmail.com`. Перевірки правил через емулятор: `node scripts/test-cloud-rules.mjs`. Перевірка відкриття Google-входу: `node scripts/check-google-popup.mjs http://localhost:4173/`. Вона не вводить пароль і не завершує авторизацію замість користувача.
+
+## Перевірка синхронізації між пристроями
+
+Firestore `onSnapshot` отримує зміни людей і позначок без перезавантаження. Дані зберігаються окремими документами під Firebase Auth UID; правила дозволяють доступ лише власнику. Локальна черга повторно відправляє офлайн-зміни після відновлення мережі. При одночасному редагуванні однієї позначки зберігається останній запис, отриманий сервером. На обох пристроях потрібні той самий Google-акаунт і відповідний період/фільтр.
+
+Інтеграційний тест використовує дві незалежні браузерні сесії, справжній SDK та Auth/Firestore emulators із синтетичними користувачами. Він перевіряє додавання в обох напрямках, редагування, видалення, людей, офлайн-чергу та ізоляцію акаунтів. Це не перевірка на фізичному телефоні чи production Google OAuth.
+
+1. `firebase emulators:start --only firestore,auth --project demo-rhythm` (потрібен Java 21+).
+2. `VITE_FIREBASE_EMULATORS=true npm run dev -- --port 5174` в іншому терміналі.
+3. `node scripts/test-realtime.mjs` і `node scripts/test-cloud-rules.mjs`.
+
+Режим емуляторів доступний лише у Vite DEV; production завжди використовує основний Firebase-проєкт.

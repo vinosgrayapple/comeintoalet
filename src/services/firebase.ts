@@ -1,15 +1,20 @@
 import { initializeApp, type FirebaseOptions } from 'firebase/app'
-import { getAuth } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDocs, getFirestore, onSnapshot, setDoc } from 'firebase/firestore'
+import { connectAuthEmulator, getAuth } from 'firebase/auth'
+import { collection, deleteDoc, doc, getDocs, getFirestore, connectFirestoreEmulator, onSnapshot, setDoc } from 'firebase/firestore'
 import config from '../firebase-config.json'
 import { validDiary, type Diary, type Entry, type Person } from '../lib/diary'
 import type { CloudTransport } from '../lib/cloudDiary'
 
-const options = config as FirebaseOptions
+const emulated = import.meta.env.DEV && import.meta.env.VITE_FIREBASE_EMULATORS === 'true'
+const options: FirebaseOptions = emulated ? { apiKey: 'demo-key', projectId: 'demo-rhythm', authDomain: 'demo-rhythm.firebaseapp.com', appId: 'demo-rhythm' } : config as FirebaseOptions
 export const firebaseConfigured = !!(options.apiKey && options.authDomain && options.projectId && options.appId)
 const app = firebaseConfigured ? initializeApp(options) : null
 export const auth = app ? getAuth(app) : null
 const database = app ? getFirestore(app) : null
+if (emulated && auth && database) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+  connectFirestoreEmulator(database, '127.0.0.1', 8080)
+}
 export const transport: CloudTransport = {
   async read(uid) {
     if (!database) throw new Error('Firebase is not configured')

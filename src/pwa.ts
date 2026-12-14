@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
 interface InstallEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
-export const appVersion = '1.2.0'
+export const appVersion = '1.2.1'
 export const installPrompt = shallowRef<InstallEvent | null>(null)
 export const installAvailable = shallowRef(false)
 export const updateAvailable = shallowRef(false)
